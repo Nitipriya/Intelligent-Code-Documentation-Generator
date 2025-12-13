@@ -1,0 +1,9 @@
+{
+  "path": "C:\\code_doc_data\\requests\\.github\\CODE_OF_CONDUCT.md",
+  "language": "markdown",
+  "functions": [],
+  "classes": [],
+  "imports": [],
+  "comments": [],
+  "raw": "# Treat each other well\n\nEveryone participating in the _requests_ project, and in particular in the issue tracker,\npull requests, and social media activity, is expected to treat other people with respect\nand more generally to follow the guidelines articulated in the\n[Python Community Code of Conduct](https://www.python.org/psf/codeofconduct/).\n"
+}

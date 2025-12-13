@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+requests
+GitPython
+sentence-transformers
+faiss-cpu
+tree_sitter
+tree_sitter_languages
+python-multipart

@@ -1,0 +1,17 @@
+{
+  "path": "C:\\code_doc_data\\requests\\tests\\__init__.py",
+  "language": "python",
+  "functions": [],
+  "classes": [],
+  "imports": [
+    "import warnings",
+    "from urllib3.exceptions import SNIMissingWarning"
+  ],
+  "comments": [
+    "# urllib3 1.x sets SNIMissingWarning to only go off once,",
+    "# while this test suite requires it to always fire",
+    "# so that it occurs during test_requests.test_https_warnings",
+    "# urllib3 2.0 removed that warning and errors out instead"
+  ],
+  "raw": "\"\"\"Requests test package initialisation.\"\"\"\n\nimport warnings\n\ntry:\n    from urllib3.exceptions import SNIMissingWarning\n\n    # urllib3 1.x sets SNIMissingWarning to only go off once,\n    # while this test suite requires it to always fire\n    # so that it occurs during test_requests.test_https_warnings\n    warnings.simplefilter(\"always\", SNIMissingWarning)\nexcept ImportError:\n    # urllib3 2.0 removed that warning and errors out instead\n    SNIMissingWarning = None\n"
+}

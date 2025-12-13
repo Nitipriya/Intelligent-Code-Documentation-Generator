@@ -1,0 +1,39 @@
+{
+  "path": "C:\\Users\\nitip\\OneDrive\\Desktop\\code_document_generator\\data\\requests\\tests\\test_testserver.py",
+  "language": "python",
+  "functions": [
+    "test_basic",
+    "handler",
+    "test_server_closes",
+    "test_text_response",
+    "test_basic_response",
+    "test_basic_waiting_server",
+    "test_multiple_requests",
+    "test_request_recovery",
+    "test_requests_after_timeout_are_not_received",
+    "test_request_recovery_with_bigger_timeout",
+    "test_server_finishes_on_error",
+    "test_server_finishes_when_no_connections"
+  ],
+  "classes": [
+    "TestTestServer"
+  ],
+  "imports": [
+    "import socket",
+    "import threading",
+    "import time",
+    "import pytest",
+    "from tests.testserver.server import Server",
+    "import requests"
+  ],
+  "comments": [
+    "# release server block",
+    "# the (n+1)th request fails",
+    "# TODO: figure out why this sometimes fails when using pytest-xdist.",
+    "# if the server thread fails to finish, the test suite will hang",
+    "# and get killed by the jenkins timeout.",
+    "# if the server thread fails to finish, the test suite will hang",
+    "# and get killed by the jenkins timeout."
+  ],
+  "raw": "import socket\nimport threading\nimport time\n\nimport pytest\nfrom tests.testserver.server import Server\n\nimport requests\n\n\nclass TestTestServer:\n    def test_basic(self):\n        \"\"\"messages are sent and received properly\"\"\"\n        question = b\"success?\"\n        answer = b\"yeah, success\"\n\n        def handler(sock):\n            text = sock.recv(1000)\n            assert text == question\n            sock.sendall(answer)\n\n        with Server(handler) as (host, port):\n            sock = socket.socket()\n            sock.connect((host, port))\n            sock.sendall(question)\n            text = sock.recv(1000)\n            assert text == answer\n            sock.close()\n\n    def test_server_closes(self):\n        \"\"\"the server closes when leaving the context manager\"\"\"\n        with Server.basic_response_server() as (host, port):\n            sock = socket.socket()\n            sock.connect((host, port))\n\n            sock.close()\n\n        with pytest.raises(socket.error):\n            new_sock = socket.socket()\n            new_sock.connect((host, port))\n\n    def test_text_response(self):\n        \"\"\"the text_response_server sends the given text\"\"\"\n        server = Server.text_response_server(\n            \"HTTP/1.1 200 OK\\r\\n\" \"Content-Length: 6\\r\\n\" \"\\r\\nroflol\"\n        )\n\n        with server as (host, port):\n            r = requests.get(f\"http://{host}:{port}\")\n\n            assert r.status_code == 200\n            assert r.text == \"roflol\"\n            assert r.headers[\"Content-Length\"] == \"6\"\n\n    def test_basic_response(self):\n        \"\"\"the basic response server returns an empty http response\"\"\"\n        with Server.basic_response_server() as (host, port):\n            r = requests.get(f\"http://{host}:{port}\")\n            assert r.status_code == 200\n            assert r.text == \"\"\n            assert r.headers[\"Content-Length\"] == \"0\"\n\n    def test_basic_waiting_server(self):\n        \"\"\"the server waits for the block_server event to be set before closing\"\"\"\n        block_server = threading.Event()\n\n        with Server.basic_response_server(wait_to_close_event=block_server) as (\n            host,\n            port,\n        ):\n            sock = socket.socket()\n            sock.connect((host, port))\n            sock.sendall(b\"send something\")\n            time.sleep(2.5)\n            sock.sendall(b\"still alive\")\n            block_server.set()  # release server block\n\n    def test_multiple_requests(self):\n        \"\"\"multiple requests can be served\"\"\"\n        requests_to_handle = 5\n\n        server = Server.basic_response_server(requests_to_handle=requests_to_handle)\n\n        with server as (host, port):\n            server_url = f\"http://{host}:{port}\"\n            for _ in range(requests_to_handle):\n                r = requests.get(server_url)\n                assert r.status_code == 200\n\n            # the (n+1)th request fails\n            with pytest.raises(requests.exceptions.ConnectionError):\n                r = requests.get(server_url)\n\n    @pytest.mark.skip(reason=\"this fails non-deterministically under pytest-xdist\")\n    def test_request_recovery(self):\n        \"\"\"can check the requests content\"\"\"\n        # TODO: figure out why this sometimes fails when using pytest-xdist.\n        server = Server.basic_response_server(requests_to_handle=2)\n        first_request = b\"put your hands up in the air\"\n        second_request = b\"put your hand down in the floor\"\n\n        with server as address:\n            sock1 = socket.socket()\n            sock2 = socket.socket()\n\n            sock1.connect(address)\n            sock1.sendall(first_request)\n            sock1.close()\n\n            sock2.connect(address)\n            sock2.sendall(second_request)\n            sock2.close()\n\n        assert server.handler_results[0] == first_request\n        assert server.handler_results[1] == second_request\n\n    def test_requests_after_timeout_are_not_received(self):\n        \"\"\"the basic response handler times out when receiving requests\"\"\"\n        server = Server.basic_response_server(request_timeout=1)\n\n        with server as address:\n            sock = socket.socket()\n            sock.connect(address)\n            time.sleep(1.5)\n            sock.sendall(b\"hehehe, not received\")\n            sock.close()\n\n        assert server.handler_results[0] == b\"\"\n\n    def test_request_recovery_with_bigger_timeout(self):\n        \"\"\"a biggest timeout can be specified\"\"\"\n        server = Server.basic_response_server(request_timeout=3)\n        data = b\"bananadine\"\n\n        with server as address:\n            sock = socket.socket()\n            sock.connect(address)\n            time.sleep(1.5)\n            sock.sendall(data)\n            sock.close()\n\n        assert server.handler_results[0] == data\n\n    def test_server_finishes_on_error(self):\n        \"\"\"the server thread exits even if an exception exits the context manager\"\"\"\n        server = Server.basic_response_server()\n        with pytest.raises(Exception):\n            with server:\n                raise Exception()\n\n        assert len(server.handler_results) == 0\n\n        # if the server thread fails to finish, the test suite will hang\n        # and get killed by the jenkins timeout.\n\n    def test_server_finishes_when_no_connections(self):\n        \"\"\"the server thread exits even if there are no connections\"\"\"\n        server = Server.basic_response_server()\n        with server:\n            pass\n\n        assert len(server.handler_results) == 0\n\n        # if the server thread fails to finish, the test suite will hang\n        # and get killed by the jenkins timeout.\n"
+}

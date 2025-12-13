@@ -1,0 +1,9 @@
+{
+  "path": "C:\\code_doc_data\\requests\\.github\\ISSUE_TEMPLATE.md",
+  "language": "markdown",
+  "functions": [],
+  "classes": [],
+  "imports": [],
+  "comments": [],
+  "raw": "Summary.\n\n## Expected Result\n\nWhat you expected.\n\n## Actual Result\n\nWhat happened instead.\n\n## Reproduction Steps\n\n```python\nimport requests\n\n```\n\n## System Information\n\n    $ python -m requests.help\n\n```\n<paste here>\n```\n\nThis command is only available on Requests v2.16.4 and greater. Otherwise,\nplease provide some basic information about your system (Python version,\noperating system, &c).\n"
+}

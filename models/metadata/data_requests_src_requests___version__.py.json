@@ -1,0 +1,13 @@
+{
+  "path": "C:\\Users\\nitip\\OneDrive\\Desktop\\code_document_generator\\data\\requests\\src\\requests\\__version__.py",
+  "language": "python",
+  "functions": [],
+  "classes": [],
+  "imports": [],
+  "comments": [
+    "# .-. .-. .-. . . .-. .-. .-. .-.",
+    "# |(  |-  |.| | | |-  `-.  |  `-.",
+    "# ' ' `-' `-`.`-' `-' `-'  '  `-'"
+  ],
+  "raw": "# .-. .-. .-. . . .-. .-. .-. .-.\n# |(  |-  |.| | | |-  `-.  |  `-.\n# ' ' `-' `-`.`-' `-' `-'  '  `-'\n\n__title__ = \"requests\"\n__description__ = \"Python HTTP for Humans.\"\n__url__ = \"https://requests.readthedocs.io\"\n__version__ = \"2.32.5\"\n__build__ = 0x023205\n__author__ = \"Kenneth Reitz\"\n__author_email__ = \"me@kennethreitz.org\"\n__license__ = \"Apache-2.0\"\n__copyright__ = \"Copyright Kenneth Reitz\"\n__cake__ = \"\\u2728 \\U0001f370 \\u2728\"\n"
+}

@@ -1,0 +1,9 @@
+{
+  "path": "C:\\code_doc_data\\requests\\.github\\ISSUE_TEMPLATE\\Feature_request.md",
+  "language": "markdown",
+  "functions": [],
+  "classes": [],
+  "imports": [],
+  "comments": [],
+  "raw": "---\nname: Feature request\nabout: Suggest an idea for this project\nlabels:\n- \"Feature Request\"\n- \"actions/autoclose-feat\"\n\n---\n\nRequests is not accepting feature requests at this time.\n"
+}

@@ -1,0 +1,9 @@
+{
+  "path": "C:\\code_doc_data\\requests\\tests\\certs\\README.md",
+  "language": "markdown",
+  "functions": [],
+  "classes": [],
+  "imports": [],
+  "comments": [],
+  "raw": "# Testing Certificates\n\nThis is a collection of certificates useful for testing aspects of Requests'\nbehaviour.\n\nThe certificates include:\n\n* [expired](./expired) server certificate with a valid certificate authority\n* [mtls](./mtls) provides a valid client certificate with a 2 year validity\n* [valid](./valid) has a valid server certificate\n"
+}

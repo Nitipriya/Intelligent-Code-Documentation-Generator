@@ -1,0 +1,13 @@
+{
+  "path": "C:\\code_doc_data\\requests\\tests\\test_adapters.py",
+  "language": "python",
+  "functions": [
+    "test_request_url_trims_leading_path_separators"
+  ],
+  "classes": [],
+  "imports": [
+    "import requests.adapters"
+  ],
+  "comments": [],
+  "raw": "import requests.adapters\n\n\ndef test_request_url_trims_leading_path_separators():\n    \"\"\"See also https://github.com/psf/requests/issues/6643.\"\"\"\n    a = requests.adapters.HTTPAdapter()\n    p = requests.Request(method=\"GET\", url=\"http://127.0.0.1:10000//v:h\").prepare()\n    assert \"/v:h\" == a.request_url(p, {})\n"
+}

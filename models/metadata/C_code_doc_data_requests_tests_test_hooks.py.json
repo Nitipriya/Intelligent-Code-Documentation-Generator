@@ -1,0 +1,16 @@
+{
+  "path": "C:\\code_doc_data\\requests\\tests\\test_hooks.py",
+  "language": "python",
+  "functions": [
+    "hook",
+    "test_hooks",
+    "test_default_hooks"
+  ],
+  "classes": [],
+  "imports": [
+    "import pytest",
+    "from requests import hooks"
+  ],
+  "comments": [],
+  "raw": "import pytest\n\nfrom requests import hooks\n\n\ndef hook(value):\n    return value[1:]\n\n\n@pytest.mark.parametrize(\n    \"hooks_list, result\",\n    (\n        (hook, \"ata\"),\n        ([hook, lambda x: None, hook], \"ta\"),\n    ),\n)\ndef test_hooks(hooks_list, result):\n    assert hooks.dispatch_hook(\"response\", {\"response\": hooks_list}, \"Data\") == result\n\n\ndef test_default_hooks():\n    assert hooks.default_hooks() == {\"response\": []}\n"
+}

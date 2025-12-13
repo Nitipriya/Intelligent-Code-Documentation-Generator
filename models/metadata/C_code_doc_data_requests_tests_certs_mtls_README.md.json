@@ -1,0 +1,9 @@
+{
+  "path": "C:\\code_doc_data\\requests\\tests\\certs\\mtls\\README.md",
+  "language": "markdown",
+  "functions": [],
+  "classes": [],
+  "imports": [],
+  "comments": [],
+  "raw": "# Certificate Examples for mTLS\n\nThis has some generated certificates for mTLS utilization. The idea is to be\nable to have testing around how Requests handles client certificates.\n"
+}

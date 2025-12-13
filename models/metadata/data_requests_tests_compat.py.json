@@ -1,0 +1,16 @@
+{
+  "path": "C:\\Users\\nitip\\OneDrive\\Desktop\\code_document_generator\\data\\requests\\tests\\compat.py",
+  "language": "python",
+  "functions": [
+    "u"
+  ],
+  "classes": [],
+  "imports": [
+    "import warnings",
+    "import StringIO",
+    "import io as StringIO",
+    "from cStringIO import StringIO as cStringIO"
+  ],
+  "comments": [],
+  "raw": "import warnings\n\ntry:\n    import StringIO\nexcept ImportError:\n    import io as StringIO\n\ntry:\n    from cStringIO import StringIO as cStringIO\nexcept ImportError:\n    cStringIO = None\n\n\ndef u(s):\n    warnings.warn(\n        (\n            \"This helper function is no longer relevant in Python 3. \"\n            \"Usage of this alias should be discontinued as it will be \"\n            \"removed in a future release of Requests.\"\n        ),\n        DeprecationWarning,\n    )\n    return s\n"
+}

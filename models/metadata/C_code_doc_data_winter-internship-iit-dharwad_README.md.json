@@ -1,0 +1,9 @@
+{
+  "path": "C:\\code_doc_data\\winter-internship-iit-dharwad\\README.md",
+  "language": "markdown",
+  "functions": [],
+  "classes": [],
+  "imports": [],
+  "comments": [],
+  "raw": "# Winter Internship - IIT Dharwad\n\nThis repository contains all the work done during the Winter Internship at **IIT Dharwad**. Each folder represents a separate machine learning algorithm or model implemented and tested during the internship.\n\n## \ud83d\udcc1 Project Structure\n\n- `bayes_classifier/` \u2013 Naive Bayes classifier implementation.\n- `k_nn/` \u2013 K-Nearest Neighbors (KNN) algorithm.\n- `k_means/` \u2013 K-Means clustering model.\n- `gmm/` \u2013 Gaussian Mixture Model clustering.\n- `ref_template/` \u2013 Reference templates or base code used across models.\n\n## \ud83d\ude80 Getting Started\n\n### Clone the repository\n\n```bash\ngit clone https://github.com/Nitipriya/winter-internship-iit-dharwad.git\ncd winter-internship-iit-dharwad\n```\n\n### Create folders manually (if cloning early version)\n\nIf folders are empty or missing, create them as shown:\n\n```bash\nmkdir bayes_classifier k_nn k_means gmm ref_template\n```\n\n### Run the models\n\nEach folder will eventually contain:\n- Source code (`.ipynb`)\n- Results and plots\n\n## \ud83d\udccc Purpose\n\nThis internship project focuses on implementing foundational classification and clustering algorithms from scratch or using minimal libraries to develop a strong understanding of:\n\n- **Probabilistic classifiers**\n- **Distance-based models**\n- **Unsupervised learning techniques**\n- **Evaluation techniques**\n\n## \ud83d\udc69\u200d\ud83d\udcbb Author\n\n- **Nitipriya** \u2013 [GitHub Profile](https://github.com/Nitipriya)\n"
+}

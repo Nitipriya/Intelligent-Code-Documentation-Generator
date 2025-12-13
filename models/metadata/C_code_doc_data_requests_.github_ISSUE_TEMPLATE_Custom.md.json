@@ -1,0 +1,9 @@
+{
+  "path": "C:\\code_doc_data\\requests\\.github\\ISSUE_TEMPLATE\\Custom.md",
+  "language": "markdown",
+  "functions": [],
+  "classes": [],
+  "imports": [],
+  "comments": [],
+  "raw": "---\nname: Request for Help\nabout: Guidance on using Requests.\nlabels:\n- \"Question/Not a bug\"\n- \"actions/autoclose-qa\"\n\n---\n\nPlease refer to our [Stack Overflow tag](https://stackoverflow.com/questions/tagged/python-requests) for guidance.\n"
+}

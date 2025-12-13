@@ -1,0 +1,15 @@
+{
+  "path": "C:\\code_doc_data\\requests\\tests\\test_packages.py",
+  "language": "python",
+  "functions": [
+    "test_can_access_urllib3_attribute",
+    "test_can_access_idna_attribute",
+    "test_can_access_chardet_attribute"
+  ],
+  "classes": [],
+  "imports": [
+    "import requests"
+  ],
+  "comments": [],
+  "raw": "import requests\n\n\ndef test_can_access_urllib3_attribute():\n    requests.packages.urllib3\n\n\ndef test_can_access_idna_attribute():\n    requests.packages.idna\n\n\ndef test_can_access_chardet_attribute():\n    requests.packages.chardet\n"
+}

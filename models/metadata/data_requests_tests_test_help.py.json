@@ -1,0 +1,19 @@
+{
+  "path": "C:\\Users\\nitip\\OneDrive\\Desktop\\code_document_generator\\data\\requests\\tests\\test_help.py",
+  "language": "python",
+  "functions": [
+    "test_system_ssl",
+    "__init__",
+    "test_idna_without_version_attribute",
+    "test_idna_with_version_attribute"
+  ],
+  "classes": [
+    "VersionedPackage"
+  ],
+  "imports": [
+    "from unittest import mock",
+    "from requests.help import info"
+  ],
+  "comments": [],
+  "raw": "from unittest import mock\n\nfrom requests.help import info\n\n\ndef test_system_ssl():\n    \"\"\"Verify we're actually setting system_ssl when it should be available.\"\"\"\n    assert info()[\"system_ssl\"][\"version\"] != \"\"\n\n\nclass VersionedPackage:\n    def __init__(self, version):\n        self.__version__ = version\n\n\ndef test_idna_without_version_attribute():\n    \"\"\"Older versions of IDNA don't provide a __version__ attribute, verify\n    that if we have such a package, we don't blow up.\n    \"\"\"\n    with mock.patch(\"requests.help.idna\", new=None):\n        assert info()[\"idna\"] == {\"version\": \"\"}\n\n\ndef test_idna_with_version_attribute():\n    \"\"\"Verify we're actually setting idna version when it should be available.\"\"\"\n    with mock.patch(\"requests.help.idna\", new=VersionedPackage(\"2.6\")):\n        assert info()[\"idna\"] == {\"version\": \"2.6\"}\n"
+}
