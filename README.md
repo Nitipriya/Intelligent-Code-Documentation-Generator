@@ -135,4 +135,3 @@ python frontend/app.py
 
 **Niti Priya**  
 
-If you find this project useful, please consider giving it a ⭐ on GitHub.
